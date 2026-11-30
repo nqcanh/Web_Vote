@@ -1,0 +1,194 @@
+[
+  {
+    "id": "nhom-1",
+    "groupCode": "Nhóm 1",
+    "teamName": "Anti-Antigravity",
+    "topic": "Quản lý đăng ký chỗ F-BUS theo chuyến",
+    "members": [
+      {
+        "name": "Huỳnh Khắc Kiệt",
+        "mssv": "CE200178"
+      },
+      {
+        "name": "Nguyễn Khắc Thành",
+        "mssv": "SE204238"
+      },
+      {
+        "name": "Huỳnh Hữu Phúc",
+        "mssv": "SE201562"
+      },
+      {
+        "name": "Nguyễn Hà Cao Kỳ",
+        "mssv": "SE200026"
+      },
+      {
+        "name": "Dương Minh Tùng",
+        "mssv": "SE220063"
+      }
+    ]
+  },
+  {
+    "id": "nhom-2",
+    "groupCode": "Nhóm 2",
+    "teamName": "VETERAN",
+    "topic": "5. Quản lý ứng tuyển và xác nhận vị trí OJT",
+    "members": [
+      {
+        "name": "Nguyễn Văn Minh Tâm",
+        "mssv": "SE203202"
+      },
+      {
+        "name": "Nguyễn Lê Kỳ Thư",
+        "mssv": "SE203233"
+      },
+      {
+        "name": "Nguyễn Ngọc Anh",
+        "mssv": "SE203350"
+      },
+      {
+        "name": "Quách Thế Dương",
+        "mssv": "SE203060"
+      },
+      {
+        "name": "Ngô Thị Kim Ngân",
+        "mssv": ""
+      }
+    ]
+  },
+  {
+    "id": "nhom-3",
+    "groupCode": "Nhóm 3",
+    "teamName": "TopDev",
+    "topic": "2. Điều phói đổi phòng học và thông báo cho lớp",
+    "members": [
+      {
+        "name": "Hồ Quang Thành",
+        "mssv": "SE183846"
+      },
+      {
+        "name": "Trần Thiện Nhân",
+        "mssv": "SE201160"
+      },
+      {
+        "name": "Nguyễn Hùng Nhân",
+        "mssv": "SE204055"
+      },
+      {
+        "name": "Nguyễn Quốc Trọng",
+        "mssv": "SE194416"
+      },
+      {
+        "name": "Nguyễn Gia Thắng",
+        "mssv": "SS204050"
+      }
+    ]
+  },
+  {
+    "id": "nhom-4",
+    "groupCode": "Nhóm 4",
+    "teamName": "NuGit",
+    "topic": "Dự án AI Thực Chiến 2026",
+    "members": [
+      {
+        "name": "Phạm Văn Đức Duy",
+        "mssv": "SE194521"
+      },
+      {
+        "name": "Nguyễn Dương Thiên Ý",
+        "mssv": "SE203183"
+      },
+      {
+        "name": "Lương Gia Hưng",
+        "mssv": "SE200440"
+      },
+      {
+        "name": "Đỗ Minh An",
+        "mssv": "SE210574"
+      },
+      {
+        "name": "Ngô Lê Hải Đăng",
+        "mssv": "SE193514"
+      }
+    ]
+  },
+  {
+    "id": "nhom-5",
+    "groupCode": "Nhóm 5",
+    "teamName": "FreeFive",
+    "topic": "5. Quản lý ứng tuyển và xác nhận vị trí OJT",
+    "members": [
+      {
+        "name": "Lê Gia Huy",
+        "mssv": "SE204117"
+      },
+      {
+        "name": "Thành viên (SE203066)",
+        "mssv": "SE203066"
+      },
+      {
+        "name": "Phạm Trương Long",
+        "mssv": "SE180728"
+      },
+      {
+        "name": "Trần Lê Đăng Khoa",
+        "mssv": "SE220103"
+      }
+    ]
+  },
+  {
+    "id": "nhom-6",
+    "groupCode": "Nhóm 6",
+    "teamName": "J7",
+    "topic": "1. Quản lý đăng ký chỗ F-BUS theo chuyến",
+    "members": [
+      {
+        "name": "Châu Băng Sơn",
+        "mssv": "SE203452"
+      },
+      {
+        "name": "Nguyễn Phạm Xuân Nhi",
+        "mssv": "SE201170"
+      },
+      {
+        "name": "Trần Trọng Nhân",
+        "mssv": "SE200464"
+      },
+      {
+        "name": "Nguyễn Lương Sơn",
+        "mssv": "SE201554"
+      },
+      {
+        "name": "Bùi Nguyễn Thanh Thảo",
+        "mssv": "SE201497"
+      }
+    ]
+  },
+  {
+    "id": "nhom-7",
+    "groupCode": "Nhóm 7",
+    "teamName": "xelancobandap",
+    "topic": "Quản lý ứng tuyển và xác nhận vị trí OJT",
+    "members": [
+      {
+        "name": "Nguyễn Duy Hoàng",
+        "mssv": "SE201697"
+      },
+      {
+        "name": "Mai Xuân Sinh",
+        "mssv": "SE203963"
+      },
+      {
+        "name": "Trần Bùi Đạt Thành",
+        "mssv": "SE203901"
+      },
+      {
+        "name": "Lương Văn Thắng",
+        "mssv": "SE203805"
+      },
+      {
+        "name": "Lại Hữu Tiến",
+        "mssv": "SE201977"
+      }
+    ]
+  }
+]

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bình Chọn Dự Án - AI Thực Chiến 2026</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="selection:bg-pink-300 selection:text-slate-900 pb-32">
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-md w-full pointer-events-none"></div>
+
+  <!-- Header Banner -->
+  <header class="header-banner sticky top-0 z-30 py-3 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-slate-900 flex items-center justify-center text-pink-400 text-lg font-black shadow-[2px_2px_0px_#0f172a]">
+          <i class="fa-solid fa-horse-head"></i>
+        </div>
+        <div>
+          <span class="text-lg sm:text-2xl font-black tracking-tight text-slate-900 uppercase">
+            AI THỰC CHIẾN 2026
+          </span>
+          <span class="hidden sm:inline-block ml-2 px-2.5 py-0.5 rounded-full bg-pink-100 border border-pink-400 text-pink-800 text-[11px] font-black uppercase">
+            Xác Thực Phòng Học
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a id="sheetLink" href="https://docs.google.com/spreadsheets/d/10jBJAt68jSR1cXLyDQuTV93GTu0tZ_9CfXqbzLTCAVg/edit?gid=0#gid=0" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-900 font-black text-xs text-slate-900 shadow-[2px_2px_0px_#0f172a] transition flex items-center gap-1.5">
+          <i class="fa-solid fa-table-cells text-emerald-600"></i> Sheet Gốc
+        </a>
+        <button id="btnSyncSheet" class="px-3.5 py-1.5 rounded-xl bg-pink-300 hover:bg-pink-400 border-2 border-slate-900 font-black text-xs text-slate-900 shadow-[2px_2px_0px_#0f172a] transition flex items-center gap-1.5">
+          <i class="fa-solid fa-rotate" id="syncIcon"></i> Đồng bộ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Title Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-8 pt-7 pb-2 text-center">
+    <h1 class="text-3xl sm:text-6xl font-black text-slate-900 tracking-tighter uppercase mb-2">
+      BÌNH CHỌN DỰ ÁN
+    </h1>
+    
+    <div class="flex flex-wrap items-center justify-center gap-2 mt-2">
+      <span class="hashtag-pill bg-pink-600">#Veconngua</span>
+      <span class="hashtag-pill">#AIThucChien</span>
+      <span class="hashtag-pill bg-slate-800">#XacMinhPhongHoc</span>
+      <span class="award-pill ml-1">
+        <i class="fa-solid fa-trophy text-amber-700"></i> GIẢI XUẤT SẮC
+      </span>
+    </div>
+  </section>
+
+  <!-- Big Navigation Tabs -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-8 mt-4">
+    <div class="flex border-b-4 border-slate-900 gap-6 text-sm sm:text-lg font-black">
+      <button id="tabVoteBtn" class="tab-btn pb-2.5 text-pink-600 border-b-4 border-pink-500 -mb-1 flex items-center gap-2">
+        <i class="fa-solid fa-check-to-slot"></i> BỎ PHIẾU
+      </button>
+      <button id="tabLeaderboardBtn" class="tab-btn pb-2.5 text-slate-500 hover:text-slate-900 border-b-4 border-transparent -mb-1 flex items-center gap-2 transition">
+        <i class="fa-solid fa-ranking-star"></i> XẾP HẠNG (<span id="totalVotesBadge">0</span>)
+      </button>
+      <button id="tabAuditBtn" class="tab-btn pb-2.5 text-slate-500 hover:text-slate-900 border-b-4 border-transparent -mb-1 flex items-center gap-2 transition">
+        <i class="fa-solid fa-shield-check"></i> MINH BẠCH
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 py-6">
+
+    <!-- VIEW 1: VOTE FORM & SHOWCASE -->
+    <div id="voteView" class="space-y-7">
+      
+      <!-- Student Verification Form (Warm Panel) -->
+      <div class="warm-panel p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b-2 border-slate-200">
+          <div class="text-lg sm:text-xl font-black text-slate-900 uppercase tracking-tight flex items-center gap-2">
+            <span class="w-7 h-7 rounded-full bg-pink-300 border-2 border-slate-900 flex items-center justify-center text-xs font-black">1</span>
+            XÁC THỰC SINH VIÊN TRONG PHÒNG HỌC
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-100 border border-emerald-400 text-emerald-800 text-xs font-black">
+            <i class="fa-solid fa-shield-halved mr-1"></i>Google Sheet Whitelist
+          </span>
+        </div>
+
+        <form id="voterForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" onsubmit="return false;">
+          <div>
+            <label for="mssvInput" class="block text-xs font-black uppercase text-slate-800 mb-1.5">MSSV CỦA BẠN *</label>
+            <input type="text" id="mssvInput" placeholder="VD: SE203350" maxlength="10" required class="big-input uppercase font-mono tracking-wider">
+            <div id="verificationBadge" class="mt-1.5 text-xs font-black hidden"></div>
+            <p id="mssvError" class="text-rose-600 text-xs font-bold mt-1 hidden"></p>
+          </div>
+
+          <div>
+            <label for="fullNameInput" class="block text-xs font-black uppercase text-slate-800 mb-1.5">HỌ VÀ TÊN *</label>
+            <input type="text" id="fullNameInput" placeholder="Nguyễn Văn A" required class="big-input">
+            <p id="nameError" class="text-rose-600 text-xs font-bold mt-1.5 hidden"></p>
+          </div>
+
+          <div>
+            <label for="emailInput" class="block text-xs font-black uppercase text-slate-800 mb-1.5">GMAIL *</label>
+            <input type="email" id="emailInput" placeholder="anvemail@gmail.com" required class="big-input">
+            <p id="emailError" class="text-rose-600 text-xs font-bold mt-1.5 hidden"></p>
+          </div>
+
+          <div>
+            <label for="roomPinInput" class="block text-xs font-black uppercase text-slate-800 mb-1.5">MÃ PHÒNG HỌC *</label>
+            <input type="text" id="roomPinInput" placeholder="VD: AI2026" value="AI2026" class="big-input uppercase font-mono tracking-wider bg-pink-50">
+            <span class="text-[11px] font-bold text-slate-500 mt-1 block">Mã GV cấp tại lớp</span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Teams Showcase Section Header -->
+      <div class="flex items-center justify-between">
+        <div class="text-lg sm:text-xl font-black text-slate-900 uppercase tracking-tight flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full bg-pink-300 border-2 border-slate-900 flex items-center justify-center text-xs font-black">2</span>
+          CHỌN 1 NHÓM DUY NHẤT
+        </div>
+
+        <div id="selectionStatusBadge" class="px-4 py-1.5 rounded-full bg-pink-100 border-2 border-slate-900 text-xs font-black text-slate-900 shadow-[2px_2px_0px_#0f172a]">
+          <span id="selectedTeamStatusText">Chưa chọn nhóm nào</span>
+        </div>
+      </div>
+
+      <!-- Teams Cards Grid (Alternating Colors, Never Overlapped) -->
+      <div id="teamsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Injected dynamically -->
+      </div>
+
+    </div>
+
+    <!-- VIEW 2: LEADERBOARD -->
+    <div id="leaderboardView" class="space-y-6 hidden">
+      <div class="flex items-center justify-between pb-3 border-b-4 border-slate-900">
+        <h2 class="text-2xl font-black text-slate-900 uppercase">KẾT QUẢ BÌNH CHỌN</h2>
+        <div class="flex items-center gap-2">
+          <div class="px-4 py-1.5 rounded-xl bg-pink-200 border-2 border-slate-900 text-sm font-black text-slate-900 shadow-[2px_2px_0px_#0f172a]">
+            TỔNG PHIẾU: <span id="totalVotesDisplay" class="text-xl font-black">0</span>
+          </div>
+          <button id="btnRefreshResults" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border-2 border-slate-900 font-bold text-sm shadow-[2px_2px_0px_#0f172a]">
+            <i class="fa-solid fa-arrows-rotate text-pink-700"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 warm-panel p-5">
+          <div class="text-sm font-black text-slate-800 uppercase mb-3">BIỂU ĐỒ SỐ PHIẾU</div>
+          <div class="relative h-72 w-full">
+            <canvas id="votesChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 warm-panel p-5">
+          <div class="text-sm font-black text-slate-800 uppercase mb-3">XẾP HẠNG</div>
+          <div id="leaderboardList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <div id="detailedResultsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+
+    <!-- VIEW 3: AUDIT TRAIL -->
+    <div id="auditView" class="space-y-5 hidden">
+      <div class="flex items-center justify-between pb-3 border-b-4 border-slate-900">
+        <h2 class="text-2xl font-black text-slate-900 uppercase">NHẬT KÝ MINH BẠCH</h2>
+        <span class="px-3 py-1 rounded-full bg-lime-300 border-2 border-slate-900 font-black text-xs text-slate-900">
+          BẢO MẬT ĐỊNH DANH
+        </span>
+      </div>
+
+      <div class="warm-panel overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm text-slate-900">
+            <thead class="bg-pink-100 text-xs font-black uppercase border-b-2 border-slate-900">
+              <tr>
+                <th class="px-5 py-3">Mã Phiếu</th>
+                <th class="px-5 py-3">Họ và Tên</th>
+                <th class="px-5 py-3">MSSV</th>
+                <th class="px-5 py-3">Gmail</th>
+                <th class="px-5 py-3">Nhóm Được Chọn</th>
+                <th class="px-5 py-3">Thời Gian</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody" class="divide-y-2 divide-slate-100 font-bold text-xs sm:text-sm bg-white">
+              <tr>
+                <td colspan="6" class="px-5 py-6 text-center text-slate-400 font-bold">
+                  Chưa có lượt bình chọn nào.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Compact Sleek Dock at the very bottom (NEVER overlaps content, neatly docks at screen bottom) -->
+  <div id="bottomDock" class="dock-bar fixed bottom-0 left-0 right-0 z-40 py-2.5 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-pink-100 border-2 border-slate-900 flex items-center justify-center text-pink-600 font-black text-sm shadow-[2px_2px_0px_#0f172a]">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+          <span class="text-[10px] font-black uppercase text-slate-500 tracking-wider block">Đang chọn:</span>
+          <span class="text-base sm:text-lg font-black text-pink-700 uppercase tracking-tight" id="selectedTeamSummary">
+            (Chưa chọn nhóm nào)
+          </span>
+        </div>
+      </div>
+
+      <button id="btnSubmitVote" disabled class="px-6 py-2.5 rounded-xl border-2.5 border-slate-900 bg-gradient-to-r from-amber-400 via-pink-400 to-rose-400 font-black text-xs sm:text-sm text-slate-900 shadow-[3px_3px_0px_#0f172a] hover:shadow-[4px_4px_0px_#0f172a] active:translate-x-[1px] active:translate-y-[1px] transition flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+        <i class="fa-solid fa-paper-plane" id="submitIcon"></i>
+        <span id="submitBtnText">GỬI BÌNH CHỌN</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Big Confirmation Modal -->
+  <div id="successModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden">
+    <div class="max-w-md w-full p-6 sm:p-8 rounded-3xl border-4 border-slate-900 bg-white shadow-[10px_10px_0px_#0f172a] text-center space-y-5">
+      <div class="w-16 h-16 rounded-full bg-lime-300 border-3 border-slate-900 flex items-center justify-center mx-auto text-3xl shadow-[3px_3px_0px_#0f172a]">
+        <i class="fa-solid fa-check text-slate-900"></i>
+      </div>
+      
+      <h3 class="text-2xl font-black text-slate-900 uppercase tracking-tight">THÀNH CÔNG!</h3>
+
+      <div class="p-4 rounded-2xl bg-pink-50 border-2 border-slate-900 text-left space-y-2 text-sm font-bold">
+        <div class="flex justify-between">
+          <span class="text-slate-500">Mã phiếu:</span>
+          <span class="font-mono text-pink-700 font-black" id="modalVoteRef">VOTE-XXXX</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Họ và Tên:</span>
+          <span class="text-slate-900" id="modalVoterName">--</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-500">Đã chọn nhóm:</span>
+          <span class="text-rose-600 font-black" id="modalTeamName">--</span>
+        </div>
+      </div>
+
+      <div class="flex gap-3">
+        <button id="modalBtnLeaderboard" class="flex-1 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 border-2 border-slate-900 text-slate-900 font-black text-xs shadow-[3px_3px_0px_#0f172a] transition">
+          XEM XẾP HẠNG
+        </button>
+        <button id="modalBtnClose" class="px-5 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-900 text-slate-900 font-black text-xs shadow-[3px_3px_0px_#0f172a] transition">
+          ĐÓNG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/chart.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
