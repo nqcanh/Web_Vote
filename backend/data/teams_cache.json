@@ -122,8 +122,8 @@
         "mssv": "SE204117"
       },
       {
-        "name": "Thành viên (SE203066)",
-        "mssv": "SE203066"
+        "name": "Nguyễn  Ngọc Hân",
+        "mssv": "SE192437"
       },
       {
         "name": "Phạm Trương Long",
@@ -188,6 +188,58 @@
       {
         "name": "Lại Hữu Tiến",
         "mssv": "SE201977"
+      }
+    ]
+  },
+  {
+    "id": "nhom-8",
+    "groupCode": "Nhóm 8",
+    "teamName": "Supercar",
+    "topic": "Điều phối đăng ký workshop có giới hạn chỗ",
+    "members": [
+      {
+        "name": "Ngô Minh Toàn",
+        "mssv": "SE196521"
+      },
+      {
+        "name": "Lưu Khánh Huy",
+        "mssv": "SE192702"
+      },
+      {
+        "name": "Bùi Thành Nhân",
+        "mssv": "SE190167"
+      },
+      {
+        "name": "Lê Trí Thiện",
+        "mssv": "SE193784"
+      }
+    ]
+  },
+  {
+    "id": "nhom-9",
+    "groupCode": "Nhóm 9",
+    "teamName": "SaiGonBac",
+    "topic": "Đề tài 07",
+    "members": [
+      {
+        "name": "Nguyễn Vỹ Long",
+        "mssv": "SE190700"
+      },
+      {
+        "name": "Hứa Trọng Nghĩa",
+        "mssv": "SE190404"
+      },
+      {
+        "name": "Nguyễn Anh Kiệt",
+        "mssv": "SE190095"
+      },
+      {
+        "name": "Phạm Hoàng Phúc",
+        "mssv": "SE190081"
+      },
+      {
+        "name": "Lương Gia Toàn",
+        "mssv": "SE190170"
       }
     ]
   }
